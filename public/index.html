@@ -3,11 +3,23 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
-    <title>RED ENNIER - TASK SYSTEM</title>
+    <title>RED ENNIER - ACCESO TOTAL</title>
     <link href="/static/css/main.a36df84b.css" rel="stylesheet">
     <script>
-        localStorage.setItem("user", JSON.stringify({id: 1, name: "Carlos Romero", role: "admin", username: "Carlos"}));
-        localStorage.setItem("token", "token-local-ennier");
+        // Bypass de Autenticación: Forzamos el usuario Admin siempre
+        const adminUser = {
+            id: 1, 
+            name: "Carlos Romero", 
+            role: "admin", 
+            username: "CarlosAdmin"
+        };
+        localStorage.setItem("user", JSON.stringify(adminUser));
+        localStorage.setItem("token", "token-permanente-red-ennier");
+        
+        // Si por alguna razón la app intenta ir a /login, la mandamos al inicio
+        if (window.location.pathname === "/login") {
+            window.location.href = "/";
+        }
     </script>
 </head>
 <body>
